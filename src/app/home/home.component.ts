@@ -13,6 +13,7 @@ export class HomeComponent implements OnInit {
   @ViewChild(LottieComponent) lottie: LottieComponent | undefined;
   animationItem: AnimationItem | undefined;
   isPlaying: boolean = false;
+  private lastTouchTime: number = 0; // Время последнего touch события
 
   showStep1 = true;
   showStep2 = false;
@@ -134,6 +135,21 @@ export class HomeComponent implements OnInit {
   }
 
   toggleAnimation() {
+    // Проверка времени между нажатиями (защита от мультитач)
+    const currentTime = Date.now();
+    const timeSinceLastTouch = currentTime - this.lastTouchTime;
+    
+    // Если прошло менее 300ms с последнего нажатия - игнорируем
+    if (timeSinceLastTouch < 300) {
+      return;
+    }
+    
+    // Блокируем повторные нажатия, если анимация уже проигрывается
+    if (this.isPlaying) {
+      return;
+    }
+    
+    this.lastTouchTime = currentTime;
     this.isPlaying = true;
     
     if (this.animationItem) {

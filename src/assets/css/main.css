@@ -3355,6 +3355,11 @@ template {
   background-repeat: no-repeat;
 }
 
+.logo-label {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
 .bottom-logo {
   max-width: 300px;
   display: -webkit-box;
@@ -3379,18 +3384,12 @@ template {
 }
 
 .main-title {
-  position: absolute;
-  width: 100%;
-  top: 72px;
-  left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
-  font-size: 120px;
-  line-height: 120px;
+  font-size: 88px;
+  line-height: 96px;
   font-style: italic;
   text-align: center;
   color: #fff;
+  padding-top: 240px;
 }
 
 .center-element {
@@ -3407,20 +3406,30 @@ template {
 }
 
 .message-box {
-  width: 800px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  width: 880px;
+  min-height: 400px;
   background-color: rgba(255, 255, 255, 0.6);
   border-radius: 48px;
   padding: 80px 40px;
-  font-size: 32px;
-  line-height: 40px;
+  font-size: 52px;
+  line-height: 64px;
   text-align: center;
 }
 
 .btn {
   display: block;
-  width: 800px;
+  width: 880px;
   background-color: rgba(101, 61, 175, 0.7);
-  border-radius: 24px;
+  border-radius: 32px;
   font-size: 40px;
   line-height: 72px;
   font-weight: bold;
@@ -3429,5 +3438,6 @@ template {
   color: #fff;
   text-decoration: none;
   text-align: center;
-  margin-top: 24px;
+  padding: 20px;
+  margin-top: 40px;
 }

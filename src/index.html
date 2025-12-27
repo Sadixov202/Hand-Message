@@ -8,6 +8,39 @@
   <title>Hand Message</title>
   <base href="/">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  
+  <script>
+    // Дополнительная защита от инспектора
+    (function() {
+      // Блокировка правой кнопки мыши
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        return false;
+      });
+      
+      // Блокировка выделения текста
+      document.addEventListener('selectstart', function(e) {
+        e.preventDefault();
+        return false;
+      });
+      
+      // Блокировка копирования
+      document.addEventListener('copy', function(e) {
+        e.preventDefault();
+        return false;
+      });
+    })();
+  </script>
+  
+  <style>
+    /* Блокировка выделения текста через CSS */
+    * {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+  </style>
 </head>
 <body>
   <app-root></app-root>

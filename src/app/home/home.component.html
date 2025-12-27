@@ -2,7 +2,7 @@
   <div class="step-1" *ngIf="showStep1">
     <h1 class="main-title">Toxunun və bir anlıq <br> gələcəyə addım atın</h1>
     <div class="center-element">
-      <div class="hand " (touchstart)="toggleAnimation()" (click)="toggleAnimation()">
+      <div class="hand " (touchstart)="toggleAnimation()">
         <ng-lottie [options]="options" width="600px" (animationCreated)="animationCreated($event)" height="500px" class="
         hand-animation"></ng-lottie>
     </div>

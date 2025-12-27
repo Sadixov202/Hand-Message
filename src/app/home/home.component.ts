@@ -28,6 +28,8 @@ export class HomeComponent implements OnInit {
   constructor(private predictionService: PredictionService) {}
 
   ngOnInit() {
+    this.disableDevTools();
+    
     // Блокировка жестов масштабирования
     document.addEventListener("gesturestart", function (event) {
       event.preventDefault();
@@ -38,6 +40,92 @@ export class HomeComponent implements OnInit {
         event.preventDefault();
       }
     }, { passive: false });
+  }
+
+  disableDevTools() {
+    // Блокировка правой кнопки мыши (контекстное меню)
+    document.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+    });
+
+    // Блокировка горячих клавиш для DevTools
+    document.addEventListener('keydown', (e) => {
+      // F12
+      if (e.keyCode === 123) {
+        e.preventDefault();
+        return false;
+      }
+      
+      // Ctrl+Shift+I (Инспектор)
+      if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+        e.preventDefault();
+        return false;
+      }
+      
+      // Ctrl+Shift+J (Консоль)
+      if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+        e.preventDefault();
+        return false;
+      }
+      
+      // Ctrl+Shift+C (Выбор элемента)
+      if (e.ctrlKey && e.shiftKey && e.keyCode === 67) {
+        e.preventDefault();
+        return false;
+      }
+      
+      // Ctrl+U (Просмотр исходного кода)
+      if (e.ctrlKey && e.keyCode === 85) {
+        e.preventDefault();
+        return false;
+      }
+      
+      // Cmd+Option+I (Mac - Инспектор)
+      if (e.metaKey && e.altKey && e.keyCode === 73) {
+        e.preventDefault();
+        return false;
+      }
+      
+      // Cmd+Option+J (Mac - Консоль)
+      if (e.metaKey && e.altKey && e.keyCode === 74) {
+        e.preventDefault();
+        return false;
+      }
+      
+      // Cmd+Option+C (Mac - Выбор элемента)
+      if (e.metaKey && e.altKey && e.keyCode === 67) {
+        e.preventDefault();
+        return false;
+      }
+      
+      return true;
+    });
+
+    // Определение открытия DevTools (опционально)
+    const devToolsChecker = () => {
+      const threshold = 160;
+      const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+      const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+      
+      if (widthThreshold || heightThreshold) {
+        // DevTools открыт - можно перезагрузить страницу или показать предупреждение
+        // document.body.innerHTML = '';
+        // window.location.reload();
+        console.clear();
+      }
+    };
+
+    // Проверка каждую секунду
+    setInterval(devToolsChecker, 1000);
+
+    // Блокировка console.log в продакшене
+    if (!/localhost|127.0.0.1/.test(window.location.hostname)) {
+      console.log = () => {};
+      console.warn = () => {};
+      console.error = () => {};
+      console.info = () => {};
+      console.debug = () => {};
+    }
   }
 
   animationCreated(animationItem: AnimationItem): void {
